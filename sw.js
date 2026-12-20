@@ -1,4 +1,4 @@
-const CACHE = 'maktabat-alasali-v2';
+const CACHE = 'maktabat-alasali-v3';
 const CORE = [
   './', 'index.html', 'manifest.webmanifest',
   'assets/css/app.css', 'assets/js/app.js',
