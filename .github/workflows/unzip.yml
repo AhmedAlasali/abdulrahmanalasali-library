@@ -1,0 +1,35 @@
+name: Unzip website
+on:
+  push:
+    paths: ["*.zip"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract website
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil
+          zips=list(pathlib.Path('.').glob('*.zip'))
+          if not zips: raise SystemExit('no zip')
+          tmp=pathlib.Path('/tmp/site'); tmp.mkdir(exist_ok=True)
+          with zipfile.ZipFile(zips[0]) as z: z.extractall(tmp)
+          idx=sorted(tmp.rglob('index.html'), key=lambda p: len(p.parts))
+          if not idx: raise SystemExit('no index.html')
+          root=idx[0].parent
+          for p in root.iterdir():
+              if p.name in ('.git','.github'): continue
+              dest=pathlib.Path(p.name)
+              if p.is_dir(): shutil.copytree(p,dest,dirs_exist_ok=True)
+              else: shutil.copy2(p,dest)
+          for z in zips: z.unlink()
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract website files" || exit 0
+          git push
