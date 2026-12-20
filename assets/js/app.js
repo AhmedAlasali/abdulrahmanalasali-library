@@ -265,6 +265,51 @@
   }
   bindTilt();
 
+
+  /* Orbiting hero books: seven covers circle the centre like planets */
+  const orbitStage = $('#orbitStage');
+  if (orbitStage) {
+    const orbitBooks = $$('.hero-book', orbitStage);
+    let angle = 0, last = performance.now(), paused = false, resumeTimer;
+    const SPEED = Math.PI * 2 / 30000; // one full orbit per 30s
+    function place() {
+      const w = orbitStage.clientWidth, h = orbitStage.clientHeight;
+      const bw = orbitBooks[0].offsetWidth, bh = bw * 1.414;
+      const rx = Math.max(40, w / 2 - bw * .62 - 4);
+      const ry = Math.max(40, h / 2 - bh * .62 - 6);
+      let front = null, frontDepth = -2;
+      orbitBooks.forEach((book, i) => {
+        const t = angle + i * Math.PI * 2 / orbitBooks.length;
+        const depth = Math.cos(t); // 1 = front (bottom), -1 = back
+        const scale = .58 + .6 * (depth + 1) / 2;
+        book.style.transform = `translate(-50%,-50%) translate(${Math.sin(t) * rx}px,${depth * ry}px) scale(${scale})`;
+        book.style.zIndex = String(10 + Math.round((depth + 1) * 10));
+        book.style.opacity = String(.55 + .45 * (depth + 1) / 2);
+        book.style.filter = `brightness(${.72 + .28 * (depth + 1) / 2})`;
+        if (depth > frontDepth) { frontDepth = depth; front = book; }
+      });
+      orbitBooks.forEach(b => b.classList.toggle('is-front', b === front));
+    }
+    function tick(now) {
+      if (!paused) angle += (now - last) * SPEED;
+      last = now;
+      place();
+      requestAnimationFrame(tick);
+    }
+    place();
+    if (!reducedMotion) requestAnimationFrame(tick);
+    const pause = () => { paused = true; clearTimeout(resumeTimer); };
+    const resume = delay => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; }, delay); };
+    orbitStage.addEventListener('pointerenter', pause);
+    orbitStage.addEventListener('pointerleave', () => resume(300));
+    orbitStage.addEventListener('pointerdown', pause);
+    orbitStage.addEventListener('pointerup', () => resume(2500));
+    orbitStage.addEventListener('pointercancel', () => resume(600));
+    orbitStage.addEventListener('focusin', pause);
+    orbitStage.addEventListener('focusout', () => resume(600));
+    addEventListener('resize', place);
+  }
+
   /* Quotes */
   let quoteIndex = 0;
   let quoteTimer;

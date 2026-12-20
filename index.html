@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/app.css?v=3">
+  <link rel="stylesheet" href="assets/css/app.css?v=4">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="مكتبة عبدالرحمن العسلي">
   <meta property="og:title" content="مكتبة عبدالرحمن العسلي">
@@ -58,7 +58,7 @@
     <section class="hero wrap" aria-labelledby="heroTitle">
       <div class="hero-copy reveal is-visible">
         <div class="eyebrow"><span></span> مكتبة رقمية عربية مجانية</div>
-        <h1 id="heroTitle">كلمات تُقرأ…<br><em>وأثر يبقى.</em></h1>
+        <h1 id="heroTitle">كلماتٌ تُقرأ…<br><em>وأثرٌ يبقى.</em></h1>
         <p class="hero-lead">أعمال <strong>عبدالرحمن العسلي</strong> السبعة في التأمل القرآني والرواية والخواطر؛ كتب بعضها مغتربًا للدراسة في ماليزيا، وجعلها هنا كاملة للقراءة والتحميل والمشاركة.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#books">ابدأ القراءة <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
@@ -72,15 +72,16 @@
         </dl>
       </div>
 
-      <div class="hero-stage reveal is-visible" aria-label="مختارات من أغلفة الكتب">
+      <div class="hero-stage reveal is-visible" id="orbitStage" aria-label="أغلفة الكتب السبعة تدور، اضغط أي غلاف لعرض نبذته">
         <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
-        <button class="hero-book hero-book-main tilt" type="button" data-open-book="sirat" aria-label="عرض نبذة الصراط المستقيم">
-          <img src="assets/covers/sirat.jpg" alt="غلاف كتاب الصراط المستقيم" fetchpriority="high"><span>الصراط المستقيم</span>
-        </button>
-        <button class="hero-book hero-book-side side-a tilt" type="button" data-open-book="ghareeb" aria-label="عرض نبذة كلمات شاب غريب"><img src="assets/covers/ghareeb.jpg" alt="غلاف كتاب كلمات شاب غريب"></button>
-        <button class="hero-book hero-book-side side-b tilt" type="button" data-open-book="maryam" aria-label="عرض نبذة حبيبتي مريم"><img src="assets/covers/maryam.jpg" alt="غلاف كتاب حبيبتي مريم"></button>
-        <div class="floating-card card-a" aria-hidden="true"><b>٢٤٦</b><span>صفحة من النور والبوح</span></div>
-        <div class="floating-card card-b" aria-hidden="true"><b>PDF</b><span>اقرأ أو حمّل فورًا</span></div>
+        <div class="orbit-core" aria-hidden="true"><b>ع</b><span>مكتبة عبدالرحمن العسلي</span></div>
+        <button class="hero-book" type="button" data-open-book="sirat" aria-label="عرض نبذة الصراط المستقيم"><img src="assets/covers/sirat.jpg" alt="غلاف كتاب الصراط المستقيم" fetchpriority="high"><span>الصراط المستقيم</span></button>
+        <button class="hero-book" type="button" data-open-book="maqam" aria-label="عرض نبذة الرحمن: المقال والمقام"><img src="assets/covers/maqam.jpg" alt="غلاف كتاب الرحمن: المقال والمقام"><span>الرحمن: المقال والمقام</span></button>
+        <button class="hero-book" type="button" data-open-book="maqal" aria-label="عرض نبذة الرحمن.. المقال..."><img src="assets/covers/maqal.jpg" alt="غلاف كتاب الرحمن.. المقال..."><span>الرحمن.. المقال...</span></button>
+        <button class="hero-book" type="button" data-open-book="nabi" aria-label="عرض نبذة النبي محمد ﷺ: الوصف والصف"><img src="assets/covers/nabi.jpg" alt="غلاف كتاب النبي محمد ﷺ: الوصف والصف"><span>النبي محمد ﷺ: الوصف والصف</span></button>
+        <button class="hero-book" type="button" data-open-book="novel" aria-label="عرض نبذة التبادل والتبدل"><img src="assets/covers/novel.jpg" alt="غلاف كتاب التبادل والتبدل"><span>التبادل والتبدل</span></button>
+        <button class="hero-book" type="button" data-open-book="ghareeb" aria-label="عرض نبذة كلمات شاب غريب"><img src="assets/covers/ghareeb.jpg" alt="غلاف كتاب كلمات شاب غريب"><span>كلمات شاب غريب</span></button>
+        <button class="hero-book" type="button" data-open-book="maryam" aria-label="عرض نبذة حبيبتي مريم"><img src="assets/covers/maryam.jpg" alt="غلاف كتاب حبيبتي مريم"><span>حبيبتي مريم</span></button>
       </div>
     </section>
 
@@ -206,6 +207,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/app.js" defer></script>
+  <script src="assets/js/app.js?v=4" defer></script>
 </body>
 </html>
