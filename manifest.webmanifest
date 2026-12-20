@@ -1,0 +1,32 @@
+{
+  "name": "مكتبة عبدالرحمن العسلي",
+  "short_name": "مكتبة العسلي",
+  "description": "سبعة أعمال عربية لعبدالرحمن العسلي في التأمل القرآني والرواية والخواطر، متاحة مجانًا للقراءة والتحميل لتعمّ الفائدة.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071521",
+  "theme_color": "#071521",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

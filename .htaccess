@@ -1,0 +1,29 @@
+# مكتبة عبدالرحمن العسلي — إعدادات استضافة ثابتة آمنة
+DirectoryIndex index.html
+AddType application/pdf .pdf
+AddType application/manifest+json .webmanifest
+AddType audio/mpeg .mp3
+<IfModule mod_mime.c>
+  AddType image/jpeg .jpg
+  AddType image/png .png
+  AddType text/css .css
+  AddType text/javascript .js
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|webmanifest|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+  <FilesMatch "\.(pdf|jpg|png|mp3)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+# لتفعيل التحويل إلى HTTPS بعد التأكد من عمل شهادة SSL على النطاق،
+# احذف علامة # من الأسطر الأربعة التالية:
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} !=on
+#   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>
