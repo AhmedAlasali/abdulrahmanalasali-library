@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/app.css?v=7">
+  <link rel="stylesheet" href="assets/css/app.css?v=8">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="مكتبة عبدالرحمن العسلي">
   <meta property="og:title" content="مكتبة عبدالرحمن العسلي">
@@ -82,6 +82,41 @@
         <button class="hero-book" type="button" data-open-book="ghareeb" aria-label="عرض نبذة كلمات شاب غريب"><img src="assets/covers/ghareeb.jpg" alt="غلاف كتاب كلمات شاب غريب"><span>كلمات شاب غريب</span></button>
         <button class="hero-book" type="button" data-open-book="maryam" aria-label="عرض نبذة حبيبتي مريم"><img src="assets/covers/maryam.jpg" alt="غلاف كتاب حبيبتي مريم"><span>حبيبتي مريم</span></button>
       </div>
+    </section>
+
+    <section class="daily wrap" aria-label="اقتباس اليوم وكتاب الأسبوع">
+      <article class="daily-quote reveal" aria-labelledby="dailyQuoteTitle">
+        <div class="daily-quote-head">
+          <div class="eyebrow"><span></span> <h2 id="dailyQuoteTitle">اقتباس اليوم</h2></div>
+          <time class="daily-date" id="dailyDate"></time>
+        </div>
+        <div class="daily-quote-mark" aria-hidden="true">”</div>
+        <blockquote id="dailyQuoteText"></blockquote>
+        <cite id="dailyQuoteBook"></cite>
+        <div class="daily-quote-actions">
+          <button class="btn btn-light" id="shareDailyQuote" type="button">شارك اقتباس اليوم</button>
+        </div>
+      </article>
+
+      <article class="week-book reveal" aria-labelledby="weekBookTitle">
+        <div class="eyebrow"><span></span> <h2 id="weekBookTitle">كتاب الأسبوع</h2></div>
+        <div class="week-book-body">
+          <button class="week-cover" type="button" id="weekCoverBtn" aria-label="عرض نبذة كتاب الأسبوع">
+            <img id="weekCover" alt="">
+          </button>
+          <div class="week-copy">
+            <div class="cat" id="weekCat"></div>
+            <h3 id="weekTitle"></h3>
+            <p id="weekDesc"></p>
+            <div class="book-meta"><span id="weekPages"></span><span>PDF</span><span>مجّانًا</span></div>
+            <div class="week-actions">
+              <a class="btn btn-primary" id="weekRead" target="_blank" rel="noopener">قراءة PDF</a>
+              <a class="btn btn-glass" id="weekDl">تحميل</a>
+            </div>
+            <p class="week-note">يتجدد كل يوم اثنين من أعمال عبدالرحمن العسلي السبعة.</p>
+          </div>
+        </div>
+      </article>
     </section>
 
     <div class="marquee" aria-hidden="true"><div class="marquee-track">
@@ -159,7 +194,7 @@
             <input id="audioRange" type="range" min="0" max="100" value="0" step="0.1" aria-label="تقدم المقطع الصوتي">
             <div class="audio-times"><span id="audioCurrent">٠:٠٠</span><span id="audioDuration">٠:٠٠</span></div>
           </div>
-          <audio id="authorAudio" preload="metadata" src="assets/audio/an-nabi-own-voice.mp3?v=7"></audio>
+          <audio id="authorAudio" preload="metadata" src="assets/audio/an-nabi-own-voice.mp3?v=8"></audio>
         </div>
       </article>
     </section>
@@ -206,6 +241,6 @@
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/app.js?v=7" defer></script>
+  <script src="assets/js/app.js?v=8" defer></script>
 </body>
 </html>
